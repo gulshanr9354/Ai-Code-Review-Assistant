@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Code Review Assistant</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">AI Code Review Assistant</div>
+  <nav class="nav">
+    <button class="nav-link active" data-view="analyzer">Analyzer</button>
+    <button class="nav-link" data-view="history">History</button>
+    <button class="nav-link" data-view="account">Account</button>
+  </nav>
+  <div class="topbar-actions">
+    <button id="copyReportBtn" class="btn btn-ghost">Copy Report</button>
+    <button id="downloadCodeBtn" class="btn btn-primary">Download Code</button>
+    <span id="userChip" class="user-chip hidden"></span>
+  </div>
+</header>
+
+<!-- ================= ANALYZER VIEW ================= -->
+<main id="view-analyzer" class="view">
+  <section class="editor-panel">
+    <div class="editor-toolbar">
+      <select id="languageSelect">
+        <option value="c">C</option>
+        <option value="cpp">C++</option>
+        <option value="python">Python</option>
+        <option value="java">Java</option>
+        <option value="javascript">JavaScript</option>
+        <option value="typescript">TypeScript</option>
+        <option value="csharp">C#</option>
+        <option value="go">Go</option>
+        <option value="rust">Rust</option>
+        <option value="php">PHP</option>
+        <option value="ruby">Ruby</option>
+      </select>
+      <button id="analyzeBtn" class="btn btn-primary">✨ Analyze Code</button>
+    </div>
+
+    <textarea id="codeInput" class="code-input" spellcheck="false"
+      placeholder="Paste your code here...">#include &lt;stdio.h&gt;
+
+int main() {
+    int num1, num2, sum;
+
+    // Request user input
+    printf("Enter two integers: ");
+    scanf("%d %d", &num1, &num2);
+
+    // Calculate sum using the addition operator
+    sum = num1 + num2;
+
+    // Display the result
+    printf("The sum of %d and %d is: %d\n", num1, num2, sum);
+
+    return 0;
+}</textarea>
+
+    <div class="editor-footer">
+      <button id="fixBtn" class="btn btn-secondary">Fix Code</button>
+      <button id="explainBtn" class="btn btn-secondary">Explain Code</button>
+    </div>
+  </section>
+
+  <section class="results-panel">
+    <div id="resultsEmpty" class="card muted">
+      Paste some code on the left and click <strong>Analyze Code</strong> to get started.
+    </div>
+
+    <div id="resultsContent" class="hidden">
+      <div class="score-row">
+        <div class="score-circle">
+          <span id="overallScore">0</span>
+          <small>/100</small>
+        </div>
+        <div>
+          <h1>Overall Score</h1>
+          <p id="scoreSubtitle" class="muted-text">Analysis complete.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="bar-row">
+          <span>Completeness</span>
+          <span id="completenessLabel">0/100</span>
+        </div>
+        <div class="bar-track"><div id="completenessBar" class="bar-fill"></div></div>
+      </div>
+
+      <div class="card summary-card">
+        <div class="card-title">📄 Summary</div>
+        <p id="summaryText"></p>
+      </div>
+
+      <div id="findingsContainer"></div>
+    </div>
+
+    <div id="explainContent" class="card hidden">
+      <div class="card-title">💡 Explanation</div>
+      <p id="explainText" class="muted-text"></p>
+    </div>
+
+    <div id="errorBox" class="card error hidden"></div>
+    <div id="loadingBox" class="card muted hidden">Working on it…</div>
+  </section>
+</main>
+
+<!-- ================= HISTORY VIEW ================= -->
+<main id="view-history" class="view hidden">
+  <div class="page-inner">
+    <h1>Review History</h1>
+
+    <div id="historyLocked" class="card muted hidden">
+      Please sign up or sign in to view your review history.
+      <button class="btn btn-primary" data-view="account" style="margin-left:12px;">Go to Account</button>
+    </div>
+
+    <div id="historyList" class="history-list"></div>
+    <div id="historyEmpty" class="card muted hidden">No reviews yet. Analyze some code to build your history.</div>
+  </div>
+</main>
+
+<!-- ================= ACCOUNT VIEW ================= -->
+<main id="view-account" class="view hidden">
+  <div class="page-inner narrow">
+
+    <div id="loggedOutBox">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="signin">Sign In</button>
+        <button class="tab-btn" data-tab="signup">Sign Up</button>
+      </div>
+
+      <form id="signinForm" class="card auth-form">
+        <label>Email</label>
+        <input type="email" id="signinEmail" required />
+        <label>Password</label>
+        <input type="password" id="signinPassword" required />
+        <button type="submit" class="btn btn-primary">Sign In</button>
+      </form>
+
+      <form id="signupForm" class="card auth-form hidden">
+        <label>Name</label>
+        <input type="text" id="signupName" required />
+        <label>Email</label>
+        <input type="email" id="signupEmail" required />
+        <label>Password</label>
+        <input type="password" id="signupPassword" required minlength="6" />
+        <button type="submit" class="btn btn-primary">Create Account</button>
+      </form>
+
+      <div id="authError" class="card error hidden"></div>
+    </div>
+
+    <div id="loggedInBox" class="card hidden">
+      <div class="card-title">Your Account</div>
+      <p><strong id="profileName"></strong></p>
+      <p class="muted-text" id="profileEmail"></p>
+      <button id="logoutBtn" class="btn btn-secondary" style="margin-top:16px;">Log Out</button>
+    </div>
+
+  </div>
+</main>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
